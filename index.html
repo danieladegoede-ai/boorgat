@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boorgat Streams | Premium Live Video Dashboard</title>
+  <meta name="description" content="Access and switch between premium live streams seamlessly in a dark-themed, glassmorphic layout.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Glow FX -->
+  <div class="glow-bg-1"></div>
+  <div class="glow-bg-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">🕳️</span>
+        <h1 class="logo-text">BOORGAT <span class="logo-subtext">STREAMS</span></h1>
+      </div>
+      <div class="header-status">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span>LIVE ENGINE</span>
+        </div>
+        <div class="time-widget" id="time-widget">00:00:00</div>
+      </div>
+    </header>
+
+    <div class="main-layout" id="main-layout">
+      <!-- Sidebar / Channel Selector -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2>AVAILABLE CHANNELS</h2>
+          <span class="channel-count">7 Live</span>
+        </div>
+        <div class="channel-list" id="channel-list">
+          <button class="channel-card active" data-stream-id="421" data-stream-url="https://dlhd.st/stream/stream-421.php" id="btn-stream-421">
+            <div class="channel-status">
+              <span class="chan-index">CH 01</span>
+              <span class="badge active-badge">ACTIVE</span>
+            </div>
+            <div class="channel-title">Stream 421</div>
+            <div class="channel-meta">Source: dlhd.st/stream-421</div>
+          </button>
+
+          <button class="channel-card" data-stream-id="74" data-stream-url="https://dlhd.st/stream/stream-74.php" id="btn-stream-74">
+            <div class="channel-status">
+              <span class="chan-index">CH 02</span>
+              <span class="badge offline-badge">STANDBY</span>
+            </div>
+            <div class="channel-title">Stream 74</div>
+            <div class="channel-meta">Source: dlhd.st/stream-74</div>
+          </button>
+
+          <button class="channel-card" data-stream-id="462" data-stream-url="https://dlhd.st/stream/stream-462.php" id="btn-stream-462">
+            <div class="channel-status">
+              <span class="chan-index">CH 03</span>
+              <span class="badge offline-badge">STANDBY</span>
+            </div>
+            <div class="channel-title">Stream 462</div>
+            <div class="channel-meta">Source: dlhd.st/stream-462</div>
+          </button>
+
+          <button class="channel-card" data-stream-id="398" data-stream-url="https://dlhd.st/stream/stream-398.php" id="btn-stream-398">
+            <div class="channel-status">
+              <span class="chan-index">CH 04</span>
+              <span class="badge offline-badge">STANDBY</span>
+            </div>
+            <div class="channel-title">Stream 398</div>
+            <div class="channel-meta">Source: dlhd.st/stream-398</div>
+          </button>
+
+          <button class="channel-card" data-stream-id="588" data-stream-url="https://dlhd.st/stream/stream-588.php" id="btn-stream-588">
+            <div class="channel-status">
+              <span class="chan-index">CH 05</span>
+              <span class="badge offline-badge">STANDBY</span>
+            </div>
+            <div class="channel-title">Stream 588</div>
+            <div class="channel-meta">Source: dlhd.st/stream-588</div>
+          </button>
+
+          <button class="channel-card" data-stream-id="436" data-stream-url="https://dlhd.st/stream/stream-436.php" id="btn-stream-436">
+            <div class="channel-status">
+              <span class="chan-index">CH 06</span>
+              <span class="badge offline-badge">STANDBY</span>
+            </div>
+            <div class="channel-title">Stream 436</div>
+            <div class="channel-meta">Source: dlhd.st/stream-436</div>
+          </button>
+
+          <button class="channel-card" data-stream-id="955" data-stream-url="https://dlhd.st/stream/stream-955.php" id="btn-stream-955">
+            <div class="channel-status">
+              <span class="chan-index">CH 07</span>
+              <span class="badge offline-badge">STANDBY</span>
+            </div>
+            <div class="channel-title">Stream 955</div>
+            <div class="channel-meta">Source: dlhd.st/stream-955</div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Player Area -->
+      <main class="player-container" id="player-container">
+        <!-- Player Controls Bar -->
+        <div class="player-controls-bar">
+          <div class="current-stream-info">
+            <span class="indicator-glow"></span>
+            <span class="current-name" id="current-stream-name">Stream 421</span>
+            <span class="divider">|</span>
+            <span class="current-url-display" id="current-stream-url">https://dlhd.st/stream/stream-421.php</span>
+          </div>
+          <div class="bar-actions">
+            <button class="action-btn" id="reload-btn" title="Refresh Stream" aria-label="Refresh stream source">
+              <span class="icon">🔄</span> Reload
+            </button>
+            <button class="action-btn" id="theater-btn" title="Theater Mode" aria-label="Toggle Theater Mode">
+              <span class="icon">🎭</span> Focus Mode
+            </button>
+          </div>
+        </div>
+
+        <!-- Retro TV Cabinet Container -->
+        <div class="retro-tv-cabinet" id="retro-tv-cabinet">
+          <!-- The Physical TV Bezel -->
+          <div class="tv-bezel">
+            <!-- Screen Housing (with curvature and reflections) -->
+            <div class="tv-screen-container" id="tv-screen-container">
+              <div class="tv-crt-overlay"></div>
+              <div class="tv-scanlines"></div>
+              <canvas class="tv-static-canvas" id="tv-static-canvas"></canvas>
+              
+              <!-- Video Viewport -->
+              <div class="video-viewport" id="video-viewport">
+                <!-- We do not sandbox this iframe as requested to permit full video player initialization -->
+                <iframe 
+                  src="https://dlhd.st/stream/stream-421.php" 
+                  id="video-frame"
+                  width="100%" 
+                  height="100%" 
+                  style="border:0;" 
+                  allowfullscreen
+                  allow="autoplay; encrypted-media; picture-in-picture">
+                </iframe>
+              </div>
+            </div>
+            
+            <!-- Side Control Panel -->
+            <div class="tv-controls">
+              <!-- Vintage Brand Name -->
+              <div class="tv-brand">BOORGATRON</div>
+              
+              <!-- Channel Knob -->
+              <div class="dial-container">
+                <div class="dial-label">CHANNEL</div>
+                <div class="tv-dial" id="channel-dial">
+                  <div class="dial-indicator" style="transform: rotate(0deg);"></div>
+                </div>
+              </div>
+
+              <!-- Volume Knob -->
+              <div class="dial-container">
+                <div class="dial-label">VOLUME</div>
+                <div class="tv-dial" id="volume-dial">
+                  <div class="dial-indicator" style="transform: rotate(45deg);"></div>
+                </div>
+              </div>
+
+              <!-- Speaker grill -->
+              <div class="tv-speaker">
+                <div class="speaker-grill-line"></div>
+                <div class="speaker-grill-line"></div>
+                <div class="speaker-grill-line"></div>
+                <div class="speaker-grill-line"></div>
+                <div class="speaker-grill-line"></div>
+                <div class="speaker-grill-line"></div>
+                <div class="speaker-grill-line"></div>
+                <div class="speaker-grill-line"></div>
+              </div>
+
+              <!-- Power button -->
+              <button class="tv-power-btn tv-power-on" id="tv-power-btn" title="Toggle TV Power">
+                <span class="power-icon">🔴</span>
+                <span class="power-label">POWER</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Details Dashboard -->
+        <footer class="player-footer">
+          <div class="footer-card">
+            <h3>🎛️ Dashboard Console</h3>
+            <p>Welcome to <strong>Boorgat Streams</strong>. This custom-tailored environment embeds high-definition webcasts without restrictive sandbox policies for optimal video decoding, audio rendering, and full-screen controls.</p>
+          </div>
+          <div class="footer-card">
+            <h3>⌨️ Short-keys & Tips</h3>
+            <div class="shortcut-list">
+              <div class="shortcut-item"><span>[ 1 ] - [ 7 ]</span> Switch channel</div>
+              <div class="shortcut-item"><span>[ F ]</span> Toggle focus mode</div>
+              <div class="shortcut-item"><span>[ R ]</span> Reload active stream</div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Custom Script -->
+  <script src="app.js"></script>
+</body>
+</html>
